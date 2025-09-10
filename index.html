@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfólio — Robinho1512</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at top left, #1a1f2b, #0b0e14);
+      color: #e6e9f2;
+      scroll-behavior: smooth;
+    }
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 32px 20px;
+    }
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+    h2 {
+      font-size: 1.8rem;
+      margin: 40px 0 20px;
+    }
+    p.subtitle {
+      color: #a3acc3;
+      margin-bottom: 2rem;
+    }
+    .toolbar, .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    input[type="search"] {
+      flex: 1;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: none;
+      font-size: 1rem;
+      background: #111522;
+      color: #e6e9f2;
+    }
+    button {
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: none;
+      background: #15203a;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .2s ease, transform .1s ease;
+    }
+    button:hover {
+      background: #1e2a44;
+      transform: translateY(-1px);
+    }
+    .filters .active {
+      background: #2452ff;
+    }
+    #count {
+      color: #a3acc3;
+      margin-bottom: 16px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: linear-gradient(180deg, #121728, #0f1320);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #1b2030;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.4);
+    }
+    .thumb {
+      height: 160px;
+      background-size: cover;
+      background-position: center;
+      transition: transform 0.3s ease;
+    }
+    .card:hover .thumb {
+      transform: scale(1.05);
+    }
+    .content {
+      padding: 16px;
+      flex: 1;
+    }
+    .name {
+      font-weight: 700;
+      font-size: 1.2rem;
+      margin: 0 0 8px;
+      background: linear-gradient(90deg, #6ae3ff, #ff6ad5);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .desc {
+      font-size: 0.95rem;
+      color: #a3acc3;
+      margin-bottom: 12px;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .tag {
+      background: #1e2740;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      color: #b7c1da;
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      padding: 12px 16px;
+      border-top: 1px solid #1b2030;
+    }
+    .btn {
+      flex: 1;
+      text-align: center;
+      padding: 10px;
+      border-radius: 8px;
+      background: #15203a;
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 200%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.6s ease;
+    }
+    .btn:hover::before {
+      left: 100%;
+    }
+    .btn.secondary {
+      background: #6ae3ff33;
+    }
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      color: #a3acc3;
+      font-size: 0.85rem;
+    }
+    footer a {
+      color: #6ae3ff;
+      text-decoration: none;
+      margin: 0 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Meus Projetos</h1>
+    <p class="subtitle">Sites, jogos e experiências criadas por mim e publicadas no GitHub.</p>
+
+    <div class="toolbar">
+      <input type="search" id="search" placeholder="🔍 Procurar projeto..." />
+      <button id="sortBtn">🔠 Ordenar A–Z</button>
+    </div>
+
+    <div class="filters">
+      <button class="filter-btn active" data-filter="todos">📁 Todos</button>
+      <button class="filter-btn" data-filter="site">🌐 Sites</button>
+      <button class="filter-btn" data-filter="jogo">🕹️ Jogos</button>
+    </div>
+
+    <p id="count"></p>
+    <h2 style="color:#6ae3ff;">Só os Fod@</h2>
+    <div class="grid">
+      <!-- Jogo FPS -->
+      <div class="card" data-type="jogo">
+        <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1605979257913-17019c718e0b?q=80&w=1200');"></div>
+        <div class="content">
+          <h2 class="name">Jogo FPS</h2>
+          <p class="desc">Protótipo de jogo de tiro em primeira pessoa em desenvolvimento.</p>
+          <div class="tags"><span class="tag">JavaScript</span><span class="tag">FPS</span><span class="tag">jogo</span></div>
+        </div>
+        <div class="actions">
+          <a class="btn secondary" href="https://robinho1512.github.io/jogo/sei.la.html" target="_blank">🎮 Jogar</a>
+          <a class="btn" href="https://github.com/robinho1512/jogo" target="_blank">💻 GitHub</a>
+        </div>
+      </div>
+    
+      <!-- Jogo de Corrida -->
+      <div class="card" data-type="jogo">
+        <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1200');"></div>
+        <div class="content">
+          <h2 class="name">Jogo de Corrida</h2>
+          <p class="desc">Jogo de corrida 3D simples para testar reflexos e controle do carro.</p>
+          <div class="tags"><span class="tag">JavaScript</span><span class="tag">Corrida</span><span class="tag">jogo</span></div>
+        </div>
+        <div class="actions">
+          <a class="btn secondary" href="https://robinho1512.github.io/jogo-de-corriga/index.html" target="_blank">🎮 Jogar</a>
+          <a class="btn" href="https://github.com/robinho1512/jogo-de-corriga" target="_blank">💻 GitHub</a>
+        </div>
+      </div>
+    </div>
+    <h2 style="color:#ff6ad5;">Feitos em sala</h2>
+    <div class="grid">
+      <!-- 1. Site de Cobrança -->
+<div class="card">
+    <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1581091870620-1e7b9c8f9b9e?q=80&w=1200');"></div>
+    <div class="content">
+      <h2 class="name">Site de Cobrança</h2>
+      <p class="desc">Página de criação de conta para sistema de cobrança.</p>
+      <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span></div>
+    </div>
+    <div class="actions">
+      <a class="btn secondary" href="https://robinho1512.github.io/outro-site/criar.conta.html" target="_blank">Ver demo</a>
+      <a class="btn" href="https://github.com/robinho1512/outro-site" target="_blank">GitHub</a>
+    </div>
+  </div>
+  
+  <!-- 2. Times da Série B -->
+  <div class="card">
+    <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1609335174657-3d3e3e3e3e3e?q=80&w=1200');"></div>
+    <div class="content">
+      <h2 class="name">Times da Série B</h2>
+      <p class="desc">Site com informações sobre os clubes da Série B do Brasileirão.</p>
+      <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span></div>
+    </div>
+    <div class="actions">
+      <a class="btn secondary" href="https://robinho1512.github.io/timesb/index.html" target="_blank">Ver demo</a>
+      <a class="btn" href="https://github.com/robinho1512/timesb" target="_blank">GitHub</a>
+    </div>
+  </div>
+  
+  <!-- 3. Quiosque -->
+  <div class="card">
+    <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=1200');"></div>
+    <div class="content">
+      <h2 class="name">Quiosque</h2>
+      <p class="desc">Página de login para sistema de quiosque.</p>
+      <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span></div>
+    </div>
+    <div class="actions">
+      <a class="btn secondary" href="https://robinho1512.github.io/quiosque/loguin.html" target="_blank">Ver demo</a>
+      <a class="btn" href="https://github.com/robinho1512/quiosque" target="_blank">GitHub</a>
+    </div>
+  </div>
+  
+  <!-- 4. Informações do RN -->
+  <div class="card">
+    <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200');"></div>
+    <div class="content">
+      <h2 class="name">Informações do RN</h2>
+      <p class="desc">Site com dados e curiosidades sobre o estado do Rio Grande do Norte.</p>
+      <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span></div>
+    </div>
+    <div class="actions">
+      <a class="btn secondary" href="https://robinho1512.github.io/trabalho-front-end/index.html" target="_blank">Ver demo</a>
+      <a class="btn" href="https://github.com/robinho1512/trabalho-front-end" target="_blank">GitHub</a>
+    </div>
+  </div>
+  
+  <!-- 5. Transportadora Viatex -->
+  <div class="card">
+    <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1581090700227-1e7b9c8f9b9e?q=80&w=1200');"></div>
+    <div class="content">
+      <h2 class="name">Transportadora Viatex</h2>
+      <p class="desc">Site institucional para empresa de transporte.</p>
+      <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span></div>
+    </div>
+    <div class="actions">
+      <a class="btn secondary" href="https://robinho1512.github.io/transportadora/index.html" target="_blank">Ver demo</a>
+      <a class="btn" href="https://github.com/robinho1512/transportadora" target="_blank">GitHub</a>
+    </div>
+  </div>
+  
+  <!-- 6. Lanchonete Escolar -->
+  <div class="card">
+    <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1600891964599-f61ba0e24092?q=80&w=1200');"></div>
+    <div class="content">
+      <h2 class="name">Lanchonete Escolar</h2>
+      <p class="desc">Site para pedidos e gerenciamento de uma lanchonete escolar.</p>
+      <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span></div>
+    </div>
+    <div class="actions">
+      <a class="btn secondary" href="https://robinho1512.github.io/SLA-MANO/index.html" target="_blank">Ver demo</a>
+      <a class="btn" href="https://github.com/robinho1512/SLA-MANO" target="_blank">GitHub</a>
+    </div>
+  </div>
+  
+  <!-- 7. Jogo do Kiko -->
+  <div class="card">
+    <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1598550430782-0b1e2f3e6d3e?q=80&w=1200');"></div>
+    <div class="content">
+      <h2 class="name">Jogo do Kiko</h2>
+      <p class="desc">Jogo divertido com personagem inspirado no universo do Chaves.</p>
+      <div class="tags"><span class="tag">JavaScript</span><span class="tag">Game</span></div>
+    </div>
+    <div class="actions">
+      <a class="btn secondary" href="https://robinho1512.github.io/jogo-do-kiko/index.html" target="_blank">Jogar</a>
+      <a class="btn" href="https://github.com/robinho1512/jogo-do-kiko" target="_blank">GitHub</a>
+    </div>
+  </div>
+  <!-- 11. Morango do Amor -->
+<div class="card">
+    <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1606788075761-6c0b7b3e3e3e?q=80&w=1200');"></div>
+    <div class="content">
+      <h2 class="name">Morango do Amor</h2>
+      <p class="desc">Site temático para venda de morangos com estilo romântico.</p>
+      <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span></div>
+    </div>
+    <div class="actions">
+      <a class="btn secondary" href="https://robinho1512.github.io/morango-do-amor/morango.do.amor.html" target="_blank">Ver demo</a>
+      <a class="btn" href="https://github.com/robinho1512/morango-do-amor" target="_blank">GitHub</a>
+    </div>
+  </div>
+  
+  <!-- 12. Barbearia -->
+  <div class="card">
+    <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1603570419960-6f3b6f7d2d3e?q=80&w=1200');"></div>
+    <div class="content">
+      <h2 class="name">Barbearia</h2>
+      <p class="desc">Site institucional para uma barbearia moderna, com estilo e agendamento.</p>
+      <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Design</span></div>
+    </div>
+    <div class="actions">
+      <a class="btn secondary" href="file:///C:/Front%20end%202%20Ano/barbearia/pagina/index.html" target="_blank">Ver local</a>
+      <a class="btn" href="https://github.com/robinho1512/barbearia" target="_blank">GitHub</a>
+    </div>
+  </div>    </div> <!-- fim da grid -->
+
+  <footer style="margin-top: 40px; text-align: center; color: #a3acc3; font-size: 0.85rem;">
+    <p>© <span id="year"></span> — Feito por <strong>Robinho1512</strong>. Todos os direitos reservados.</p>
+  </footer>
+</div> <!-- fim do container -->
+
+<script>
+  // Atualiza ano no rodapé
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Busca inteligente
+  const searchInput = document.getElementById('search');
+  const cards = Array.from(document.querySelectorAll('.card'));
+
+  searchInput.addEventListener('input', () => {
+    const term = searchInput.value.toLowerCase();
+    cards.forEach(card => {
+      const name = card.querySelector('.name').textContent.toLowerCase();
+      const desc = card.querySelector('.desc').textContent.toLowerCase();
+      const tags = Array.from(card.querySelectorAll('.tag')).map(tag => tag.textContent.toLowerCase()).join(' ');
+      const match = name.includes(term) || desc.includes(term) || tags.includes(term);
+      card.style.display = match ? 'flex' : 'none';
+    });
+  });
+
+  // Ordenação alfabética
+  let ascending = true;
+  document.getElementById('sortBtn').addEventListener('click', () => {
+    const grid = document.getElementById('grid');
+    const sorted = [...cards].sort((a, b) => {
+      const nameA = a.querySelector('.name').textContent.toLowerCase();
+      const nameB = b.querySelector('.name').textContent.toLowerCase();
+      return ascending ? nameA.localeCompare(nameB) : nameB.localeCompare(nameA);
+    });
+    ascending = !ascending;
+    grid.innerHTML = '';
+    sorted.forEach(card => grid.appendChild(card));
+  });
+</script>
+</body>
+</html>
+
+        
